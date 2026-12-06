@@ -24,3 +24,10 @@ Standard Base64 uses `+` and `/`, which are not URL-safe. RFC 4648 Section 5 rep
 - `encode` accepts `Uint8Array`, `ArrayBuffer`, any `ArrayBufferView` (including `DataView`), and plain arrays of byte values. Plain arrays are validated; invalid elements throw `TypeError`.
 - `encodeBytes` returns ASCII bytes rather than a string, for callers that need to write into a binary buffer.
 - The input is never mutated.
+
+## Design notes
+
+The window stores values eagerly rather than keeping running aggregates. Running
+sums drift with floating point over long streams, and recomputing from a small
+buffer is cheap enough that the drift is not worth the speed.
+
